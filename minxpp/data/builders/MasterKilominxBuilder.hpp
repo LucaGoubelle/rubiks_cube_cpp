@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 
 #include "../models/masterKilominx.hpp"
@@ -6,7 +7,6 @@ class MasterKilominxBuilder {
     private:
         /**
         * Build a Master Kilominx's face, fill it with 'elem' param
-        * @author: LucaGoubelle
         */
         Face buildFace(std::string elem){
             Face face;
@@ -25,7 +25,6 @@ class MasterKilominxBuilder {
 
         /**
         * Build a full Master Kilominx
-        * @author: LucaGoubelle
         */
         MasterKilominx build(){
             Face up = this->buildFace("grey");
@@ -42,4 +41,5 @@ class MasterKilominxBuilder {
             Face down = this->buildFace("white");
             return MasterKilominx(up, front, left, right, downLeft, downRight, absLeft, absRight, backLeft, backRight, back, down);
         }
+        
 };

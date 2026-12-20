@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 
 #include "../models/megaminx.hpp"
@@ -6,7 +7,6 @@ class MegaminxBuilder {
     private:
         /**
         * Build a megaminx's face, fill it with 'elem' param
-        * @author: LucaGoubelle
         */
         Face buildFace(std::string elem){
             Face face;
@@ -25,7 +25,6 @@ class MegaminxBuilder {
 
         /**
         * Build a full Megaminx
-        * @author: LucaGoubelle
         */
         Megaminx build(){
             Face up = this->buildFace("grey");
@@ -42,4 +41,5 @@ class MegaminxBuilder {
             Face down = this->buildFace("white");
             return Megaminx(up, front, left, right, downLeft, downRight, absLeft, absRight, backLeft, backRight, back, down);
         }
+        
 };

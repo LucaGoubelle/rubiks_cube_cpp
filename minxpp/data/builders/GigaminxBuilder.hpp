@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 
 #include "../models/gigaminx.hpp"
@@ -6,7 +7,6 @@ class GigaminxBuilder {
     private:
         /**
         * Build a Gigaminx's face, fill it with 'elem' param
-        * @author: LucaGoubelle
         */
         Face buildFace(std::string elem){
             Face face;
@@ -28,7 +28,6 @@ class GigaminxBuilder {
 
         /**
         * Build a full Gigaminx
-        * @author: LucaGoubelle
         */
         Gigaminx build(){
             Face up = this->buildFace("grey");
@@ -45,4 +44,5 @@ class GigaminxBuilder {
             Face down = this->buildFace("white");
             return Gigaminx(up, front, left, right, downLeft, downRight, absLeft, absRight, backLeft, backRight, back, down);
         }
+        
 };

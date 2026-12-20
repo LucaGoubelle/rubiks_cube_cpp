@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include "../models/masterKilominx.hpp"
 #include "minx_dumper.hpp"
@@ -6,7 +7,6 @@ class MasterKilominxDumper : public MinxDumper {
     public:
         /**
          * Dump MasterKilominx object to JSON string
-         * @author: LucaGoubelle
          */
         std::string dump(MasterKilominx minx){
             std::string content  = "{\n";
@@ -33,4 +33,5 @@ class MasterKilominxDumper : public MinxDumper {
             content += "\n}\n";
             return content;
         }
+
 };

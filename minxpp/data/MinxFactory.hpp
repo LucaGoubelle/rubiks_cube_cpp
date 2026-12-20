@@ -1,7 +1,7 @@
+// @author LucaGoubelle
 #pragma once
 #include <map>
 #include "models/Minx.hpp"
-
 #include "builders/KilominxBuilder.hpp"
 #include "builders/MegaminxBuilder.hpp"
 #include "builders/MasterKilominxBuilder.hpp"
@@ -24,7 +24,6 @@ class MinxFactory {
 
         /**
          * make a puzzle corresponding to the puzzleType string
-         * @author LucaGoubelle
          * @param puzzleType 
          * @return Minx 
          */
@@ -36,4 +35,5 @@ class MinxFactory {
             hmap["gigaminx"] = this->gigaBuilder.build();
             return (hmap.count(puzzleType)) ? hmap[puzzleType] : this->megaBuilder.build();
         }
+        
 };

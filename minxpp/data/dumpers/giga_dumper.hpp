@@ -1,3 +1,4 @@
+// @author LucaGoubelle
 #pragma once
 #include "../models/gigaminx.hpp"
 #include "minx_dumper.hpp"
@@ -6,7 +7,6 @@ class GigaminxDumper : public MinxDumper {
     public:
         /**
          * Dump Gigaminx object to JSON string
-         * @author: LucaGoubelle
          */
         std::string dump(Gigaminx minx){
             std::string content  = "{\n";
@@ -33,4 +33,5 @@ class GigaminxDumper : public MinxDumper {
             content += "\n}\n";
             return content;
         }
+        
 };

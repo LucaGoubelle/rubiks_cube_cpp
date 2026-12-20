@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include "Minx.hpp"
 
@@ -5,7 +6,6 @@ using Face = std::vector<std::string>;
 
 /**
 * Kilominx data model, each faces is a vector of string (size 5)
-* @author: LucaGoubelle
 */
 class Kilominx : public Minx {
     public:
