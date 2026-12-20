@@ -84,4 +84,5 @@ class MegaminxRotateUtils {
             face[1][0] = (newFace[1][0]!="") ? newFace[1][0] : face[1][0];
             return face;
         }
+        
 };

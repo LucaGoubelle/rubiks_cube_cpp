@@ -20,23 +20,20 @@ class KilominxBuilder {
         * Build a full Kilominx
         */
         Kilominx build(){
-            Face up = this->buildFace("grey");
-            Face front = this->buildFace("magenta");
-            Face left = this->buildFace("lime");
-            Face right = this->buildFace("beige");
-            Face downLeft = this->buildFace("blue");
-            Face downRight = this->buildFace("red");
-            Face absLeft = this->buildFace("yellow");
-            Face absRight = this->buildFace("green");
-            Face backLeft = this->buildFace("orange");
-            Face backRight = this->buildFace("cyan");
-            Face back = this->buildFace("purple");
-            Face down = this->buildFace("white");
-
             return Kilominx(
-                up, front, left, right, downLeft, downRight, 
-                absLeft, absRight, backLeft, backRight, 
-            back, down);
+                this->buildFace("grey"), 
+                this->buildFace("magenta"),
+                this->buildFace("lime"), 
+                this->buildFace("beige"), 
+                this->buildFace("blue"), 
+                this->buildFace("red"), 
+                this->buildFace("yellow"), 
+                this->buildFace("green"), 
+                this->buildFace("orange"), 
+                this->buildFace("cyan"), 
+                this->buildFace("purple"), 
+                this->buildFace("white")
+            );
         }
         
 };

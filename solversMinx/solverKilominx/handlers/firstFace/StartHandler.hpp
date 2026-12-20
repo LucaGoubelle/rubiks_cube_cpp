@@ -1,5 +1,4 @@
 #pragma once
-
 #include "../../../../minxpp/data/models/kilominx.hpp"
 #include "../handler.hpp"
 #include "../../../../minx_solver_helpers/all.hpp"
@@ -23,6 +22,7 @@ class StartHandler : public Handler {
             minx = this->mover.multiMoves(minx, sequence);
             return minx;
         }
+
     public:
         StartHandler(){
             KilominxScanner scanner;

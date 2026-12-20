@@ -1,7 +1,6 @@
 #pragma once
-
 #include <map>
-#include "../minxpp/data/models/megaminx.hpp"
+#include "../../minxpp/data/models/megaminx.hpp"
 
 class MegaminxScanner {
     public:
@@ -57,4 +56,5 @@ class MegaminxScanner {
             hmap["up_front_right"] = this->scanCorner(minx, "up_front_right");
             return hmap;
         }
+
 };

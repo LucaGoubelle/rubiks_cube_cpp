@@ -17,14 +17,15 @@ class MoverFactory {
 
             switch(codePuzzle){
                 case 2:
-                    KilominxMover mover;
-                    return mover;
+                    KilominxMover mover2;
+                    return mover2;
                 case 3:
-                    MegaminxMover mover;
-                    return mover;
+                    MegaminxMover mover3;
+                    return mover3;
                 default:
                     MegaminxMover mover;
                     return mover;
             }
         }
+        
 };

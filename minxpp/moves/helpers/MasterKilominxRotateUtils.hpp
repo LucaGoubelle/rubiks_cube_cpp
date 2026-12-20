@@ -80,4 +80,5 @@ class MasterKilominxRotateUtils {
                 face[1][i] = (newFace[1][i]!="") ? newFace[1][i] : face[1][i];
             return face;
         }
+        
 };

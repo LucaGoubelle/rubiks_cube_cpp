@@ -64,4 +64,5 @@ class KilominxRotateUtils {
                 face[i] = (newFace[i]!="") ? newFace[i] : face[i];
             return face;
         }
+        
 };
