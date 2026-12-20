@@ -1,5 +1,7 @@
+// @author: LucaGoubelle
 #pragma once
 #include <map>
+#include <sstream>
 #include "../../rubikpp/data/cube.hpp"
 
 
@@ -16,21 +18,21 @@ class PLLScanner {
 
         /**
         * Return scanned PLL (Permutation Last Layer) config to a string of char colors
-        * @author: LucaGoubelle
         */
         std::string scanPLL(Cube cube){
-            std::string result = "";
+            std::ostringstream builder;
             for(std::string elem : cube.front[0])
-                result += this->hmap[elem];
-            result += "_";
+                builder << this->hmap[elem];
+            builder << "_";
             for(std::string elem : cube.right[0])
-                result += this->hmap[elem];
-            result += "_";
+                builder << this->hmap[elem];
+            builder << "_";
             for(std::string elem : cube.back[0])
-                result += this->hmap[elem];
-            result += "_";
+                builder << this->hmap[elem];
+            builder << "_";
             for(std::string elem : cube.left[0])
-                result += this->hmap[elem];
-            return result;
+                builder << this->hmap[elem];
+            return builder.str();
         }
+        
 };

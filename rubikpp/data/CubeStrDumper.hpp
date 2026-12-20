@@ -1,6 +1,6 @@
 #pragma once
-
 #include <map>
+#include <sstream>
 #include "cube.hpp"
 
 class CubeStrDumper {
@@ -8,11 +8,13 @@ class CubeStrDumper {
         std::map<std::string, std::string> hmap;
 
         std::string dumpFace(Face face){
-            std::string content = "";
+            std::ostringstream builder;
             for(std::vector<std::string> row : face)
-                for(std::string elem : row)
-                    content += (this->hmap.count(elem)) ? this->hmap[elem] : "?";
-            return content;
+                for(std::string elem : row){
+                    std::string e = (this->hmap.count(elem)) ? this->hmap[elem] : "?";
+                    builder << e;
+                }
+            return builder.str();
         }
     
     public:
@@ -27,13 +29,14 @@ class CubeStrDumper {
         }
 
         std::string dump(Cube cube){
-            std::string content = "";
-            content += this->dumpFace(cube.back) + "_";
-            content += this->dumpFace(cube.up) + "_";
-            content += this->dumpFace(cube.front) + "_";
-            content += this->dumpFace(cube.left) + "_";
-            content += this->dumpFace(cube.right) + "_";
-            content += this->dumpFace(cube.down);
-            return content;
+            std::ostringstream builder;
+            builder << this->dumpFace(cube.back) + "_";
+            builder << this->dumpFace(cube.up) + "_";
+            builder << this->dumpFace(cube.front) + "_";
+            builder << this->dumpFace(cube.left) + "_";
+            builder << this->dumpFace(cube.right) + "_";
+            builder << this->dumpFace(cube.down);
+            return builder.str();
         }
+        
 };

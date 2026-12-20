@@ -1,5 +1,6 @@
+// @author: LucaGoubelle
 #pragma once
-
+#include <sstream>
 #include "cube.hpp"
 
 using Row = std::vector<std::string>;
@@ -8,40 +9,44 @@ class CubeDumper {
     
     private:
         std::string genRow(Row row){
-            std::string content = "[";
+            std::ostringstream builder;
+            builder << "[";
             for(std::string elem : row)
-                content += "\""+elem+"\"" + ", ";
-            content.pop_back(); // remove trailing esp
-            content.pop_back(); // remove trailing comma
-            content += "],\n";
-            return content;
+                builder << "\""+elem+"\"" + ", ";
+            builder.seekp(-1, builder.cur);
+            builder.seekp(-1, builder.cur);
+            builder << "],\n";
+            return builder.str();
         }
 
         std::string genFace(Face face){
-            std::string content = "[\n";
+            std::ostringstream builder;
+            builder << "[\n";
             for(Row row : face)
-                content += this->genRow(row);
-            content.pop_back(); // remove trailing esp
-            content.pop_back(); // remove trailing comma
-            content += "],\n";
-            return content;
+                builder << this->genRow(row);
+            builder.seekp(-1, builder.cur);
+            builder.seekp(-1, builder.cur);
+            builder << "],\n";
+            return builder.str();
         }
+
     public:
         /**
          * Dump the cube object to JSON format
-         * @author: LucaGoubelle
          */
         std::string dump(Cube cube){
-            std::string content = "{\n";
-            content += "back: "+this->genFace(cube.back);
-            content += "up: "+this->genFace(cube.up);
-            content += "front: "+this->genFace(cube.front);
-            content += "left: "+this->genFace(cube.left);
-            content += "right: "+this->genFace(cube.right);
-            content += "down: "+this->genFace(cube.down);
-            content.pop_back(); // remove trailing esp
-            content.pop_back(); // remove trailing comma
-            content += "\n}\n";
-            return content;
+            std::ostringstream builder;
+            builder << "{\n";
+            builder << "back: "+this->genFace(cube.back);
+            builder << "up: "+this->genFace(cube.up);
+            builder << "front: "+this->genFace(cube.front);
+            builder << "left: "+this->genFace(cube.left);
+            builder << "right: "+this->genFace(cube.right);
+            builder << "down: "+this->genFace(cube.down);
+            builder.seekp(-1, builder.cur);
+            builder.seekp(-1, builder.cur);
+            builder << "\n}\n";
+            return builder.str();
         }
+
 };

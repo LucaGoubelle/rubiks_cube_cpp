@@ -1,28 +1,32 @@
 // @author LucaGoubelle
 #pragma once
 #include <string>
+#include <sstream>
 #include <vector>
 
 class MinxDumper {
     // mother class for minx puzzles dumper
     protected:
         std::string ringToString(std::vector<std::string> ring){
-            std::string content = "[ ";
+            std::ostringstream builder;
+            builder << "[ ";
             for(std::string elem : ring)
-                content += "\""+elem+"\", ";
-            content.pop_back();
-            content.pop_back();
-            content += " ], ";
-            return content;
+                builder << "\""+elem+"\", ";
+            builder.seekp(-1, builder.cur);
+            builder.seekp(-1, builder.cur);
+            builder << " ], ";
+            return builder.str();
         }
 
         std::string faceToString(std::vector<std::vector<std::string> > face){
-            std::string content = "[ ";
+            std::ostringstream builder;
+            builder << "[ ";
             for(std::vector<std::string> ring : face)
-                content += this->ringToString(ring);
-            content.pop_back();
-            content.pop_back();
-            content += " ], ";
-            return content;
+                builder << this->ringToString(ring);
+            builder.seekp(-1, builder.cur);
+            builder.seekp(-1, builder.cur);
+            builder << " ], ";
+            return builder.str();
         }
+
 };

@@ -10,29 +10,30 @@ class KilominxDumper : public MinxDumper {
          * Dump Kilominx object to JSON string
          */
         std::string dump(Kilominx minx){
-            std::string content  = "{\n";
+            std::ostringstream builder;
+            builder << "{\n";
 
-            content += "\"up\": "+ this->ringToString(minx.up);
+            builder << "\"up\": "+ this->ringToString(minx.up);
 
-            content += "\"left\": "+ this->ringToString(minx.left);
-            content += "\"right\": "+ this->ringToString(minx.right);
-            content += "\"front\": "+ this->ringToString(minx.front);
-            content += "\"backLeft\": "+ this->ringToString(minx.backLeft);
-            content += "\"backRight\": "+ this->ringToString(minx.backRight);
+            builder << "\"left\": "+ this->ringToString(minx.left);
+            builder << "\"right\": "+ this->ringToString(minx.right);
+            builder << "\"front\": "+ this->ringToString(minx.front);
+            builder << "\"backLeft\": "+ this->ringToString(minx.backLeft);
+            builder << "\"backRight\": "+ this->ringToString(minx.backRight);
             
-            content += "\"back\": "+ this->ringToString(minx.back);
-            content += "\"absLeft\": "+ this->ringToString(minx.absLeft);
-            content += "\"absRight\": "+ this->ringToString(minx.absRight);
-            content += "\"downLeft\": "+ this->ringToString(minx.downLeft);
-            content += "\"downRight\": "+ this->ringToString(minx.downRight);
+            builder << "\"back\": "+ this->ringToString(minx.back);
+            builder << "\"absLeft\": "+ this->ringToString(minx.absLeft);
+            builder << "\"absRight\": "+ this->ringToString(minx.absRight);
+            builder << "\"downLeft\": "+ this->ringToString(minx.downLeft);
+            builder << "\"downRight\": "+ this->ringToString(minx.downRight);
 
-            content += "\"down\": "+ this->ringToString(minx.down);
+            builder << "\"down\": "+ this->ringToString(minx.down);
 
-            content.pop_back();
-            content.pop_back();
+            builder.seekp(-1, builder.cur);
+            builder.seekp(-1, builder.cur);
         
-            content += "\n}\n";
-            return content;
+            builder << "\n}\n";
+            return builder.str();
         }
 
 };

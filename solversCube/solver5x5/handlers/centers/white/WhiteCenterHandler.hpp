@@ -1,7 +1,6 @@
 #pragma once
-
 #include "../../../../../rubikpp/data/cube.hpp"
-#include "../handler.hpp"
+#include "../../handler.hpp"
 #include "MiddleWhiteBarHandler.hpp"
 #include "SideWhiteBarHandler.hpp"
 

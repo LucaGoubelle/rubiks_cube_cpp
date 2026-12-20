@@ -1,5 +1,7 @@
+// @author: LucaGoubelle
 #pragma once
 #include <string>
+#include <sstream>
 #include <map>
 
 #include "ansi_colors.hpp"
@@ -11,28 +13,29 @@ using Row = std::vector<std::string>;
 class CubePrinter {
     private:
         std::string rowUpDown(Row row){
-            std::string content = "";
+            std::ostringstream builder;
             for(std::string elem : row)
-                content += " ";
+                builder << " ";
             for(std::string elem : row)
-                content += hmap[elem];
-            content += "\n";
-            return content;
+                builder << this->hmap[elem];
+            builder << "\n";
+            return builder.str();
         }
         
         std::string rowLFRB(Row rowL, Row rowF, Row rowR, Row rowB){
-            std::string content = "";
+            std::ostringstream builder;
             for(std::string elem : rowL) 
-                content += hmap[elem];
+                builder << hmap[elem];
             for(std::string elem : rowF) 
-                content += hmap[elem];
+                builder << hmap[elem];
             for(std::string elem : rowR)
-                content += hmap[elem];
+                builder << hmap[elem];
             for(std::string elem : rowB) 
-                content += hmap[elem];
-            content += "\n";
-            return content;
+                builder << hmap[elem];
+            builder << "\n";
+            return builder.str();
         }
+
     public:
         std::map<std::string, std::string> hmap;
 
@@ -47,22 +50,22 @@ class CubePrinter {
 
         /**
          * @brief return a printable string of the 2D cube
-         * @author LucaGoubelle
          * @param cube 
          * @return std::string 
          */
         std::string printCube(Cube cube){
             try{
-                std::string content = "";
+                std::ostringstream builder;
                 for(std::vector<std::string> row : cube.up)
-                    content += rowUpDown(row);
+                    builder << rowUpDown(row);
                 for(int i=0;i<cube.front.size();i++)
-                    content += rowLFRB(cube.left[i], cube.front[i], cube.right[i], cube.back[i]);
+                    builder << rowLFRB(cube.left[i], cube.front[i], cube.right[i], cube.back[i]);
                 for(std::vector<std::string> row : cube.down)
-                    content += rowUpDown(row);
-                return content;
+                    builder << rowUpDown(row);
+                return builder.str();
             } catch(...){
                 throw PrinterException();
             }
         }
+        
 };

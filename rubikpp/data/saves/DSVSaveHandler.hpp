@@ -18,16 +18,17 @@ class DSVSaveHandler {
         }
 
         std::string castFaceToChars(Face face){
-            std::string content = "";
+            std::ostringstream builder;
             for(int i=0;i<face.size();i++){
                 for(int j=0;j<face[i].size();j++){
                     std::string delim = (j==face[i].size()-1) ? "" : ",";
-                    content += face[i][j] + delim;
+                    builder << face[i][j] + delim;
                 }
-                content += (i==face.size()-1) ? "":";";
+                std::string sd = (i==face.size()-1) ? "":";";
+                builder << sd;
             }
-            content += "\n";
-            return content;
+            builder << "\n";
+            return builder.str();
         }
 
         Face loadFace(std::string record){

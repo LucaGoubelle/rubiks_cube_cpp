@@ -1,4 +1,5 @@
 #pragma once
+#include <sstream>
 #include "../../../rubikpp/data/cube.hpp"
 
 class CentersCaster {
@@ -16,16 +17,18 @@ class CentersCaster {
         }
     
         std::string getStringCenters(std::string colorToFilter, Face centers){
-            std::string content = "";
+            std::ostringstream builder;
             for(std::vector<std::string> row : centers)
-                for(std::string elem : row)
-                    content += (elem == colorToFilter) ? "1" : "0"; 
-            return content;
+                for(std::string elem : row){
+                    std::string e = (elem == colorToFilter) ? "1" : "0";
+                    builder << e;
+                }
+            return builder.str();
         }
 
         Face extractCenters(Face actualFace){
-            Face face;
-            return face;
+            // to implement in childs
+            Face face; return face;
         }
 
     public:
@@ -40,4 +43,5 @@ class CentersCaster {
             Face actualCenters = this->extractCenters(actualFace);
             return this->getStringCenters(colorToFilter, actualCenters);
         }
+        
 };

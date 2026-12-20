@@ -1,8 +1,7 @@
 
 #pragma once
-
 #include "../../../../../rubikpp/data/cube.hpp"
-#include "../handler.hpp"
+#include "../../handler.hpp"
 #include "../../../../../solverHelpers/seekers/Center5Seeker.hpp"
 
 class MiddleWhiteBarHandler : public Handler {
