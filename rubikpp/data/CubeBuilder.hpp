@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include "cube.hpp"
 #include "../exceptions/BuilderException.hpp"
@@ -7,7 +8,6 @@ class CubeBuilder {
 	private:
 		/**
 		 * build a rubik's cube's face based on a size and an element to fill
-		 * @author: LucaGoubelle
 		 * @param size 
 		 * @param elem 
 		 * @return Face 
@@ -27,21 +27,22 @@ class CubeBuilder {
 
 	/**
 	 * build a rubik's cube based on a size param
-	 * @author: LucaGoubelle
 	 * @param size 
 	 * @return Cube 
 	 */
     Cube build(int size){
 		try {
-			Face back = this->buildFace(size, "green");
-			Face up = this->buildFace(size, "yellow");
-			Face front = this->buildFace(size, "blue");
-			Face left = this->buildFace(size, "orange");
-			Face right = this->buildFace(size, "red");
-			Face down = this->buildFace(size, "white");
-    	return Cube(back,up,front,left,right,down);
+    		return Cube(
+				this->buildFace(size, "green"),
+				this->buildFace(size, "yellow"),
+				this->buildFace(size, "blue"),
+				this->buildFace(size, "orange"),
+				this->buildFace(size, "red"),
+				this->buildFace(size, "white")
+			);
 		} catch(...){
 			throw BuilderException();
 		}
     }
+
 };

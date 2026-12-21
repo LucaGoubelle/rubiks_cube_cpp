@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include "../data/cube.hpp"
 #include "../exceptions/ScramblerException.hpp"
@@ -24,7 +25,6 @@ public:
 
     /**
      * @brief Scramble a given cube, return the altered cube
-     * @author LucaGoubelle
      * @param cube 
      * @return Cube 
      */
@@ -45,4 +45,5 @@ public:
             throw ScramblerException();
         }
     }
+
 };

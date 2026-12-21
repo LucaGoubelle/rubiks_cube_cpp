@@ -1,9 +1,9 @@
+// @author: LucaGoubelle
 #pragma once
 #include <string>
 
 /**
  * constants for ansi color codes
- * @author LucaGoubelle
  */
 
 std::string RED = "\u001B[41m";

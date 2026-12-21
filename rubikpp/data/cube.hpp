@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include <string>
 #include <vector>
@@ -8,7 +9,6 @@ using Face = std::vector< std::vector< std::string > >;
  * Rubik's cube data model, each attributes is a face,
  * a face is a std::vector< std::vector< std::string > >
  * considering a std::string 2D matrix
- * @author: LucaGoubelle
  */
 class Cube{
 public:
@@ -28,4 +28,3 @@ public:
 		this->down = d;
     }
 };
-

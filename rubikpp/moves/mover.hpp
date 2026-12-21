@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include <map>
 #include <sstream>
@@ -111,7 +112,6 @@ public:
 
     /**
      * @brief Rotate the cube based on mv param
-     * @author LucaGoubelle
      * @param cube 
      * @param mv 
      * @return Cube 
@@ -180,7 +180,6 @@ public:
 
     /**
      * @brief rotate multiple times the cube, provide a string of moves with the cube param
-     * @author: LucaGoubelle
      * @param cube 
      * @param mvs 
      * @return Cube 
@@ -195,4 +194,5 @@ public:
             throw MoverException();
         }
     }
+    
 };

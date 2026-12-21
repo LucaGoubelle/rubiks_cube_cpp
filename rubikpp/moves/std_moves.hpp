@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include "../data/cube.hpp"
 #include "moves.hpp"

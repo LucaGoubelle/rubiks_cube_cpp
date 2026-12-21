@@ -1,3 +1,4 @@
+// @author: LucaGoubelle
 #pragma once
 #include <map>
 #include <sstream>
