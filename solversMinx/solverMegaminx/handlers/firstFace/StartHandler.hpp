@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../../../minxpp/data/models/megaminx.hpp"
-#include "../../../../minx_solver_helpers/all.hpp"
+#include "../../../../solverHelpers/megaminx/MegaminxScanner.hpp"
 #include "../handler.hpp"
 
 class StartHandler : public Handler {
@@ -28,5 +28,4 @@ class StartHandler : public Handler {
             return this->_startOrienting(minx, data);
         }
 
-    
 };

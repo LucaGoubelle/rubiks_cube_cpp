@@ -76,4 +76,5 @@ class SolverMegaminx {
             minx = this->solveLastFace(minx);
             return minx;
         }
+        
 };

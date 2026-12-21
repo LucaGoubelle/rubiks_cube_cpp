@@ -1,7 +1,8 @@
 #pragma once
 #include "../../../../minxpp/data/models/kilominx.hpp"
 #include "../handler.hpp"
-#include "../../../../minx_solver_helpers/all.hpp"
+#include "../../../../solverHelpers/kilominx/KilominxScanner.hpp"
+#include "../../../../solverHelpers/kilominx/KilominxCornerSeeker.hpp"
 #include "../../processors/firstCorners/wbr_processor.hpp"
 
 class StartHandler : public Handler {
@@ -37,4 +38,5 @@ class StartHandler : public Handler {
                 return minx; // nothing to do
             return this->_handleFirstCorner(minx);
         }
+
 };
